@@ -19,7 +19,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
-          git remote add upstream https://github.com
+          REPO="zigbee2mqtt/hassio-zigbee2mqtt"
+          git remote add upstream "https://github.com{REPO}.git"
           git fetch upstream master
           git checkout upstream/master -- zigbee2mqtt
           sed -i 's/"name": "Zigbee2MQTT"/"name": "Zigbee2MQTT Building 2"/' zigbee2mqtt/config.json
