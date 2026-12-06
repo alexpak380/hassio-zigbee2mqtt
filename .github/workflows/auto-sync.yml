@@ -14,18 +14,16 @@ jobs:
     steps:
       - name: Checkout fork
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Sync with upstream and keep custom config
+      - name: Sync addon folder and keep custom config
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@https://github.com"
           git remote add upstream https://github.com
           git fetch upstream master
-          git merge upstream/master -X theirs --no-edit || true
+          git checkout upstream/master -- zigbee2mqtt repository.json
           sed -i 's/"name": "Zigbee2MQTT"/"name": "Zigbee2MQTT Building 2"/' zigbee2mqtt/config.json
           sed -i 's/"slug": "zigbee2mqtt"/"slug": "zigbee2mqtt_building2"/' zigbee2mqtt/config.json
-          git add zigbee2mqtt/config.json
-          git diff --cached --quiet || git commit -m "Keep custom name and slug"
+          git add zigbee2mqtt repository.json
+          git diff --cached --quiet || git commit -m "Sync Zigbee2MQTT and keep custom config"
           git push origin master
