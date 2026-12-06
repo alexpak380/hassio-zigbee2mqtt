@@ -21,9 +21,9 @@ jobs:
           git config user.email "github-actions[bot]@https://github.com"
           git remote add upstream https://github.com
           git fetch upstream master
-          git checkout upstream/master -- zigbee2mqtt repository.json
+          git checkout upstream/master -- zigbee2mqtt
           sed -i 's/"name": "Zigbee2MQTT"/"name": "Zigbee2MQTT Building 2"/' zigbee2mqtt/config.json
           sed -i 's/"slug": "zigbee2mqtt"/"slug": "zigbee2mqtt_building2"/' zigbee2mqtt/config.json
-          git add zigbee2mqtt repository.json
+          git add zigbee2mqtt
           git diff --cached --quiet || git commit -m "Sync Zigbee2MQTT and keep custom config"
           git push origin master
